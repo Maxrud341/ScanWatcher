@@ -5,7 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f39c1285-3752-4006-8962-c7e5306fc930" name="Changes" comment="add basic ui">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/image_viewer.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/image_viewer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/page_controller.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/page_controller.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/ui_mainwindow.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/ui_mainwindow.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,6 +32,22 @@
     &quot;assignee&quot;: &quot;MaksymRudniev&quot;
   }
 }</component>
+  <component name="GitLabMergeRequestFiltersHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPENED",
+    "assignee": {
+      "type": "org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue",
+      "username": "maksym.rudniev",
+      "fullname": "Maksym_Rudniev"
+    }
+  }
+}]]></component>
+  <component name="GitLabMergeRequestsSettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "first": "https://gitlab.tul.cz/maksym.rudniev/ScanWatcher.git",
+    "second": "60d4d28e-6461-48a3-9d06-7a27a2c2ee1e"
+  }
+}]]></component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/MaksymRudniev/ScanWatcher.git&quot;,
@@ -97,7 +117,8 @@
       <workItem from="1759062229699" duration="28000" />
       <workItem from="1759090978925" duration="139000" />
       <workItem from="1759142794733" duration="197000" />
-      <workItem from="1759143130669" duration="941000" />
+      <workItem from="1759143130669" duration="1112000" />
+      <workItem from="1759144625610" duration="1850000" />
     </task>
     <task id="LOCAL-00001" summary="add basic ui">
       <option name="closed" value="true" />
@@ -139,7 +160,15 @@
       <option name="project" value="LOCAL" />
       <updated>1759144067703</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="add basic ui">
+      <option name="closed" value="true" />
+      <created>1759144202183</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1759144202183</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -152,6 +181,6 @@
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/ScanWatcher$graphics_view.coverage" NAME="graphics_view Coverage Results" MODIFIED="1758978446348" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
     <SUITE FILE_PATH="coverage/ScanWatcher$ui_mainwindow.coverage" NAME="ui_mainwindow Coverage Results" MODIFIED="1758986823994" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
-    <SUITE FILE_PATH="coverage/ScanWatcher$main.coverage" NAME="main Coverage Results" MODIFIED="1758992156139" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
+    <SUITE FILE_PATH="coverage/ScanWatcher$main.coverage" NAME="main Coverage Results" MODIFIED="1759145895295" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
   </component>
 </project>

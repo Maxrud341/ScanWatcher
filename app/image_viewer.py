@@ -5,27 +5,32 @@ from PyQt6.QtCore import Qt
 
 
 class ImageViewer(QGraphicsView):
-
     def __init__(self, parent=None):
+        """Initialize image viewer."""
         super().__init__(parent)
         self.base_scale: float | None = None
+
+        # Rendering hints
         self.setRenderHint(QPainter.RenderHint.Antialiasing)
         self.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
         self.setDragMode(QGraphicsView.DragMode.ScrollHandDrag)
 
+        # Scrollbars
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
         self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
 
+        # Scene setup
         self.setScene(QGraphicsScene(self))
         self.pixmap_item: QGraphicsPixmapItem | None = None
 
+        # Zoom settings
         self.scale_factor: float = 1.0
         self.min_scale: float = 0.7
         self.max_scale: float = 7.0
-
         self.setTransformationAnchor(QGraphicsView.ViewportAnchor.AnchorUnderMouse)
 
     def load_image(self, fileName: str) -> None:
+        """Load and display an image."""
         image = QImage(fileName)
         if image.isNull():
             QMessageBox.information(self, "Image Viewer", f"Cannot load {fileName}")
@@ -33,15 +38,16 @@ class ImageViewer(QGraphicsView):
 
         pixmap = QPixmap.fromImage(image)
 
-
+        # Reset transformation
         self.resetTransform()
         self.scale_factor = 1.0
 
-
+        # Clear old scene and add image
         self.scene().clear()
         self.pixmap_item = QGraphicsPixmapItem(pixmap)
         self.scene().addItem(self.pixmap_item)
 
+        # Add margins around image
         margin_w = self.viewport().width()
         margin_h = self.viewport().height()
         self.scene().setSceneRect(
@@ -50,19 +56,19 @@ class ImageViewer(QGraphicsView):
             pixmap.height() + 2 * margin_h
         )
 
+        # Fit image to view
         view_rect = self.viewport().rect()
         img_rect = self.pixmap_item.boundingRect()
-
         scale_x = view_rect.width() / img_rect.width()
         scale_y = view_rect.height() / img_rect.height()
         self.base_scale = min(scale_x, scale_y, 1.0) * 0.9
 
         total_scale = (self.base_scale or 1.0) * self.scale_factor
         self.scale(total_scale, total_scale)
-
         self.centerOn(img_rect.center())
 
     def wheelEvent(self, event: QWheelEvent) -> None:
+        """Zoom image with mouse wheel."""
         if self.pixmap_item is None:
             return
 
@@ -75,6 +81,7 @@ class ImageViewer(QGraphicsView):
         self.scale_factor = new_scale
 
     def resizeEvent(self, event: QResizeEvent) -> None:
+        """Keep image scaled when window resizes."""
         super().resizeEvent(event)
         if self.pixmap_item is None:
             return
@@ -91,5 +98,3 @@ class ImageViewer(QGraphicsView):
         total = (self.base_scale or 1.0) * self.scale_factor
         self.resetTransform()
         self.scale(total, total)
-
-
