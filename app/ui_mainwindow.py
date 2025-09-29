@@ -76,7 +76,6 @@ class Ui_MainWindow(object):
         self.statusbar = QtWidgets.QStatusBar(MainWindow)
         MainWindow.setStatusBar(self.statusbar)
 
-        # Ограничение движения сплиттера
         self.splitter.splitterMoved.connect(self.on_splitter_moved)
 
         QtCore.QMetaObject.connectSlotsByName(MainWindow)

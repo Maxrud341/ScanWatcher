@@ -3,10 +3,6 @@ from PyQt6 import QtWidgets, QtGui, QtCore
 
 
 class PageController(QtWidgets.QWidget):
-    """
-    Bottom control bar with two buttons and a QLineEdit.
-    Buttons adjust the value in lineEdit by ±1.
-    """
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setMinimumSize(QtCore.QSize(782, 60))
