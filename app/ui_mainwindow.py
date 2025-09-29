@@ -5,10 +5,6 @@ from page_controller import PageController
 
 
 class Ui_MainWindow(object):
-    """
-    UI builder for the main window.
-    Layout: resizable image viewer + text browser and bottom control bar.
-    """
     def __init__(self):
         self.centralWidget = None
         self.verticalLayout = None

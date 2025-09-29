@@ -21,7 +21,7 @@ class PageController(QtWidgets.QWidget):
         self.pushButtonPrev.setMaximumSize(QtCore.QSize(50, 50))
         self.layout.addWidget(self.pushButtonPrev)
 
-        # Line edit for page/index input
+        # Line edit
         self.lineEdit = QtWidgets.QLineEdit(self)
         self.lineEdit.setMinimumSize(QtCore.QSize(50, 50))
         self.lineEdit.setMaximumSize(QtCore.QSize(50, 50))
@@ -53,13 +53,11 @@ class PageController(QtWidgets.QWidget):
         self.pushButtonNext.clicked.connect(self.increment)
 
     def increment(self):
-        """Increase lineEdit value by 1, max 9999."""
         current = int(self.lineEdit.text() or "0")
         if current < 9999:
             self.lineEdit.setText(str(current + 1))
 
     def decrement(self):
-        """Decrease lineEdit value by 1, min 0."""
         current = int(self.lineEdit.text() or "0")
         if current > 0:
             self.lineEdit.setText(str(current - 1))
