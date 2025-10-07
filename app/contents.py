@@ -5,6 +5,7 @@ from contents_loader import load_contents
 
 class Ui_Contents(object):
     def __init__(self):
+        self.main_window = None
         self.data = {}
         self.year_buttons = []
         self.chapter_buttons = []
@@ -17,7 +18,6 @@ class Ui_Contents(object):
         self.horizontalLayout.setContentsMargins(6, 6, 6, 6)
         self.horizontalLayout.setSpacing(8)
 
-        # ==== ЛЕВАЯ ПАНЕЛЬ (годы) ====
         self.leftScrollArea = QtWidgets.QScrollArea(parent=Form)
         self.leftScrollArea.setMinimumWidth(150)             # фиксированная ширина
         self.leftScrollArea.setMaximumWidth(200)
@@ -87,10 +87,11 @@ class Ui_Contents(object):
     def chapter_clicked(self, year, page, title):
         print(f"Year {year} | Page {page}: {title}")
         self.main_window.load_page(year, page)
+        self.main_window.raise_()
 
     def retranslateUi(self, Form):
         _translate = QtCore.QCoreApplication.translate
-        Form.setWindowTitle(_translate("Form", "Contents"))
+        Form.setWindowTitle(_translate("Form", "Obsah"))
 
 
 def openContentsWindow(main_window):
@@ -103,8 +104,4 @@ def openContentsWindow(main_window):
     return window
 
 
-if __name__ == "__main__":
-    import sys
-    app = QtWidgets.QApplication(sys.argv)
-    openContentsWindow()
-    sys.exit(app.exec())
+

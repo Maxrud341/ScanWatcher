@@ -4,12 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f39c1285-3752-4006-8962-c7e5306fc930" name="Changes" comment="implement page navigation and loading functionality">
-      <change afterPath="$PROJECT_DIR$/app/contents_loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+    <list default="true" id="f39c1285-3752-4006-8962-c7e5306fc930" name="Changes" comment="Implement contents window with year/chapter navigation and dynamic page loading">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/contents.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/contents.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/page_controller.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/page_controller.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/ui_mainwindow.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/ui_mainwindow.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -127,7 +125,7 @@
       <workItem from="1759174275239" duration="54000" />
       <workItem from="1759254157650" duration="3105000" />
       <workItem from="1759580381719" duration="5000" />
-      <workItem from="1759866621798" duration="5658000" />
+      <workItem from="1759866621798" duration="7926000" />
     </task>
     <task id="LOCAL-00001" summary="add basic ui">
       <option name="closed" value="true" />
@@ -185,7 +183,15 @@
       <option name="project" value="LOCAL" />
       <updated>1759146630708</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="Implement contents window with year/chapter navigation and dynamic page loading">
+      <option name="closed" value="true" />
+      <created>1759872408649</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1759872408649</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -194,14 +200,15 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="add basic ui" />
     <MESSAGE value="implement page navigation and loading functionality" />
-    <option name="LAST_COMMIT_MESSAGE" value="implement page navigation and loading functionality" />
+    <MESSAGE value="Implement contents window with year/chapter navigation and dynamic page loading" />
+    <option name="LAST_COMMIT_MESSAGE" value="Implement contents window with year/chapter navigation and dynamic page loading" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/ScanWatcher$obsah_ui.coverage" NAME="obsah_ui Coverage Results" MODIFIED="1759867046153" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/ScanWatcher$graphics_view.coverage" NAME="graphics_view Coverage Results" MODIFIED="1758978446348" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
-    <SUITE FILE_PATH="coverage/ScanWatcher$ui_mainwindow.coverage" NAME="ui_mainwindow Coverage Results" MODIFIED="1758986823994" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
+    <SUITE FILE_PATH="coverage/ScanWatcher$ui_mainwindow.coverage" NAME="ui_mainwindow Coverage Results" MODIFIED="1759874377893" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
     <SUITE FILE_PATH="coverage/ScanWatcher$contents_loader.coverage" NAME="contents_loader Coverage Results" MODIFIED="1759869634955" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
-    <SUITE FILE_PATH="coverage/ScanWatcher$contents.coverage" NAME="contents Coverage Results" MODIFIED="1759871627490" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
-    <SUITE FILE_PATH="coverage/ScanWatcher$main.coverage" NAME="main Coverage Results" MODIFIED="1759871971996" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
+    <SUITE FILE_PATH="coverage/ScanWatcher$contents.coverage" NAME="contents Coverage Results" MODIFIED="1759873483664" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
+    <SUITE FILE_PATH="coverage/ScanWatcher$main.coverage" NAME="main Coverage Results" MODIFIED="1759874573492" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
   </component>
 </project>

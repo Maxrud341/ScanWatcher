@@ -44,7 +44,6 @@ class Ui_MainWindow(object):
 
         # Text browser widget
         self.textBrowser = QtWidgets.QTextBrowser(self.splitter)
-        self.textBrowser.setHtml("<p>Hello World!</p>")
         self.textBrowser.setStyleSheet("font-size: 12pt;")
         self.textBrowser.setMinimumWidth(150)
 
