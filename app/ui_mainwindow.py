@@ -20,6 +20,7 @@ class Ui_MainWindow(object):
         self.menuFile = None
         self.actionOpenImage = None
         self.actionOpenText = None
+        self.actionOpenСontents = None
         self.statusbar = None
         self.splitter = None
 
@@ -69,6 +70,9 @@ class Ui_MainWindow(object):
 
         self.actionOpenText = QtGui.QAction("Open Text", parent=MainWindow)
         self.menuFile.addAction(self.actionOpenText)
+
+        self.actionOpenСontents = QtGui.QAction("Obsah", parent=MainWindow)
+        self.menuFile.addAction(self.actionOpenСontents)
 
         # Add File menu
         self.menubar.addAction(self.menuFile.menuAction())

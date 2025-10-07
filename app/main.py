@@ -4,6 +4,7 @@ import glob
 from PyQt6 import QtWidgets
 from PyQt6.QtWidgets import QFileDialog
 from app.ui_mainwindow import Ui_MainWindow
+from app.contents import openContentsWindow
 
 
 class MainController(QtWidgets.QMainWindow, Ui_MainWindow):
@@ -19,6 +20,8 @@ class MainController(QtWidgets.QMainWindow, Ui_MainWindow):
         # Menu actions
         self.actionOpenImage.triggered.connect(self.openImage)
         self.actionOpenText.triggered.connect(self.openText)
+        self.actionOpenСontents.triggered.connect(self.openContents)
+        self.contentsWindow = None
 
         # Page controller setup
         self.max_page = self.get_max_page()
@@ -27,7 +30,7 @@ class MainController(QtWidgets.QMainWindow, Ui_MainWindow):
         self.bottomBar.pageChanged.connect(self.load_page)
 
         # Load first page
-        self.load_page(0)
+        # self.load_page(0)
 
     def get_max_page(self) -> int:
         """Return highest page number found in JPG files."""
@@ -45,9 +48,13 @@ class MainController(QtWidgets.QMainWindow, Ui_MainWindow):
                 pass
         return max(pages) if pages else 0
 
-    def load_page(self, page_number: int):
+    def load_page(self, year: int, page_number: int):
         """Load image and text for a specific page."""
-        base_name = f"r1891_s{page_number:03d}"
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        root_dir = os.path.dirname(base_dir)
+        self.data_path = os.path.join(root_dir, "resourses", "data", "r"+str(year))
+
+        base_name = f"r{year}_s{page_number:03d}"
         img_file = os.path.join(self.data_path, base_name + ".jpg")
         txt_file = os.path.join(self.data_path, base_name + ".txt")
 
@@ -106,6 +113,17 @@ class MainController(QtWidgets.QMainWindow, Ui_MainWindow):
                 QtWidgets.QMessageBox.warning(
                     self, "Error", f"Cannot open {fileName}:\n{e}"
                 )
+
+    def openContents(self) -> None:
+        if self.contentsWindow is None or not self.contentsWindow.isVisible():
+            self.contentsWindow = openContentsWindow(self)  # передаем self
+            self.contentsWindow.destroyed.connect(self.onContentsClosed)
+        else:
+            self.contentsWindow.raise_()
+            self.contentsWindow.activateWindow()
+
+    def onContentsClosed(self):
+        self.contentsWindow = None
 
 
 if __name__ == "__main__":

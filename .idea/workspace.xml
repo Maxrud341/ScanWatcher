@@ -4,9 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f39c1285-3752-4006-8962-c7e5306fc930" name="Changes" comment="add basic ui">
+    <list default="true" id="f39c1285-3752-4006-8962-c7e5306fc930" name="Changes" comment="implement page navigation and loading functionality">
+      <change afterPath="$PROJECT_DIR$/app/contents_loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/image_viewer.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/image_viewer.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/page_controller.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/page_controller.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/ui_mainwindow.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/ui_mainwindow.py" afterDir="false" />
@@ -32,22 +33,22 @@
     &quot;assignee&quot;: &quot;MaksymRudniev&quot;
   }
 }</component>
-  <component name="GitLabMergeRequestFiltersHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPENED",
-    "assignee": {
-      "type": "org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue",
-      "username": "maksym.rudniev",
-      "fullname": "Maksym_Rudniev"
+  <component name="GitLabMergeRequestFiltersHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPENED&quot;,
+    &quot;assignee&quot;: {
+      &quot;type&quot;: &quot;org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue&quot;,
+      &quot;username&quot;: &quot;maksym.rudniev&quot;,
+      &quot;fullname&quot;: &quot;Maksym_Rudniev&quot;
     }
   }
-}]]></component>
-  <component name="GitLabMergeRequestsSettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "first": "https://gitlab.tul.cz/maksym.rudniev/ScanWatcher.git",
-    "second": "60d4d28e-6461-48a3-9d06-7a27a2c2ee1e"
+}</component>
+  <component name="GitLabMergeRequestsSettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;first&quot;: &quot;https://gitlab.tul.cz/maksym.rudniev/ScanWatcher.git&quot;,
+    &quot;second&quot;: &quot;60d4d28e-6461-48a3-9d06-7a27a2c2ee1e&quot;
   }
-}]]></component>
+}</component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/MaksymRudniev/ScanWatcher.git&quot;,
@@ -68,30 +69,34 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python.graphics_view.executor&quot;: &quot;Run&quot;,
-    &quot;Python.main.executor&quot;: &quot;Run&quot;,
-    &quot;Python.ui_mainwindow.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settingsdialog.IDE.editor.colors.Language Defaults&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.contents.executor": "Run",
+    "Python.contents_loader.executor": "Run",
+    "Python.graphics_view.executor": "Run",
+    "Python.main.executor": "Run",
+    "Python.obsah_ui.executor": "Run",
+    "Python.ui_mainwindow.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "master",
+    "junie.onboarding.icon.badge.shown": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "reference.settingsdialog.IDE.editor.colors.Language Defaults",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\mrmax\PycharmProjects\ScanWatcher\app" />
+      <recent name="C:\Users\mrmax\PycharmProjects\ScanWatcher" />
     </key>
   </component>
   <component name="SharedIndexes">
@@ -118,7 +123,11 @@
       <workItem from="1759090978925" duration="139000" />
       <workItem from="1759142794733" duration="197000" />
       <workItem from="1759143130669" duration="1112000" />
-      <workItem from="1759144625610" duration="1850000" />
+      <workItem from="1759144625610" duration="2093000" />
+      <workItem from="1759174275239" duration="54000" />
+      <workItem from="1759254157650" duration="3105000" />
+      <workItem from="1759580381719" duration="5000" />
+      <workItem from="1759866621798" duration="5658000" />
     </task>
     <task id="LOCAL-00001" summary="add basic ui">
       <option name="closed" value="true" />
@@ -168,7 +177,15 @@
       <option name="project" value="LOCAL" />
       <updated>1759144202183</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="implement page navigation and loading functionality">
+      <option name="closed" value="true" />
+      <created>1759146630708</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1759146630708</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -176,11 +193,15 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="add basic ui" />
-    <option name="LAST_COMMIT_MESSAGE" value="add basic ui" />
+    <MESSAGE value="implement page navigation and loading functionality" />
+    <option name="LAST_COMMIT_MESSAGE" value="implement page navigation and loading functionality" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/ScanWatcher$obsah_ui.coverage" NAME="obsah_ui Coverage Results" MODIFIED="1759867046153" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/ScanWatcher$graphics_view.coverage" NAME="graphics_view Coverage Results" MODIFIED="1758978446348" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
     <SUITE FILE_PATH="coverage/ScanWatcher$ui_mainwindow.coverage" NAME="ui_mainwindow Coverage Results" MODIFIED="1758986823994" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
-    <SUITE FILE_PATH="coverage/ScanWatcher$main.coverage" NAME="main Coverage Results" MODIFIED="1759145895295" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
+    <SUITE FILE_PATH="coverage/ScanWatcher$contents_loader.coverage" NAME="contents_loader Coverage Results" MODIFIED="1759869634955" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
+    <SUITE FILE_PATH="coverage/ScanWatcher$contents.coverage" NAME="contents Coverage Results" MODIFIED="1759871627490" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
+    <SUITE FILE_PATH="coverage/ScanWatcher$main.coverage" NAME="main Coverage Results" MODIFIED="1759871971996" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
   </component>
 </project>

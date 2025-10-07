@@ -2,7 +2,7 @@ from PyQt6 import QtWidgets, QtGui, QtCore
 
 
 class PageController(QtWidgets.QWidget):
-    pageChanged = QtCore.pyqtSignal(int)  # Signal emitted when page changes
+    pageChanged = QtCore.pyqtSignal(int)
 
     def __init__(self, parent=None, max_page: int = 0):
         """Initialize page controller with buttons and input field."""
