@@ -95,6 +95,7 @@ class TextEditorManager:
             controller.last_loaded_text = text
             controller.current_txt_path = new_path
             controller.isOriginal = False
+            self.exit_original_view()
             self.stop_editing()
             self.main.statusbar.showMessage(f"Saved to {new_path.split('/')[-1]}")
             print(f"Save Changes triggered: {new_path}")
