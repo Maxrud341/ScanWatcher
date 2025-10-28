@@ -66,7 +66,7 @@ def _apply_filter(ui, query: str) -> None:
             title = ch.get("title", "")
             page = ch.get("page", "")
             highlighted_title = pattern.sub(
-                lambda m: f'<span style="background-color: yellow; font-weight: bold;">{m.group(0)}</span>',
+                lambda m: f'<span style="background-color: yellow; color: black; font-weight: bold;">{m.group(0)}</span>',
                 title
             )
             text_html = f"<b>{year} – {page}</b> – {highlighted_title}"
