@@ -1,6 +1,6 @@
 from PyQt6 import QtCore, QtWidgets
-from contents_loader import load_contents
-from contents_search import bind_search
+from .contents_loader import load_contents
+from .contents_search import bind_search
 
 
 class Ui_Contents(object):
@@ -9,28 +9,24 @@ class Ui_Contents(object):
         self.data = {}
         self.year_buttons = []
         self.chapter_buttons = []
-        self.current_year = None  # remember selected year
+        self.current_year = None
 
     def setupUi(self, Form):
         Form.setObjectName("Form")
         Form.resize(700, 600)
 
-        # === Main vertical layout ===
         self.mainLayout = QtWidgets.QVBoxLayout(Form)
         self.mainLayout.setContentsMargins(6, 6, 6, 6)
         self.mainLayout.setSpacing(8)
 
-        # === Top LineEdit (search/filter field) ===
         self.lineEdit = QtWidgets.QLineEdit(parent=Form)
         self.lineEdit.setPlaceholderText("Enter text to search or filter...")
         self.mainLayout.addWidget(self.lineEdit)
 
-        # === Horizontal layout below the LineEdit ===
         self.horizontalLayout = QtWidgets.QHBoxLayout()
         self.horizontalLayout.setContentsMargins(0, 0, 0, 0)
         self.horizontalLayout.setSpacing(8)
 
-        # ==== LEFT PANEL ====
         self.leftScrollArea = QtWidgets.QScrollArea(parent=Form)
         self.leftScrollArea.setMinimumWidth(150)
         self.leftScrollArea.setMaximumWidth(200)
@@ -49,7 +45,6 @@ class Ui_Contents(object):
         self.leftScrollArea.setWidget(self.leftWidget)
         self.horizontalLayout.addWidget(self.leftScrollArea)
 
-        # ==== RIGHT PANEL ====
         self.rightScrollArea = QtWidgets.QScrollArea(parent=Form)
         self.rightScrollArea.setWidgetResizable(True)
 
@@ -67,17 +62,14 @@ class Ui_Contents(object):
         self.rightScrollArea.setWidget(self.rightWidget)
         self.horizontalLayout.addWidget(self.rightScrollArea, stretch=1)
 
-        # === Add horizontal layout to the main vertical layout ===
         self.mainLayout.addLayout(self.horizontalLayout)
 
         self.retranslateUi(Form)
         QtCore.QMetaObject.connectSlotsByName(Form)
 
-        # === Load data and create year buttons ===
         self.data = load_contents()
         self.add_year_buttons()
 
-        # Attach search handler from contents_search
         bind_search(self)
 
     def add_year_buttons(self):
@@ -112,8 +104,10 @@ class Ui_Contents(object):
             self.chapter_buttons.append(btn)
 
     def chapter_clicked(self, year, page, title):
-        print(f"Year {year} | Page {page}: {title}")
-        self.main_window.load_page(year, page)
+        if hasattr(self.main_window, "event_controller") and self.main_window.event_controller is not None:
+            self.main_window.event_controller.load_page(year, page)
+        else:
+            self.main_window.load_page(year, page)
         self.main_window.raise_()
 
     def retranslateUi(self, Form):
