@@ -1,4 +1,5 @@
 from PyQt6 import QtCore, QtGui, QtWidgets
+from PyQt6.QtWidgets import QSizePolicy
 from image_viewer import ImageViewer
 from page_controller import PageController
 
@@ -66,9 +67,13 @@ class Ui_MainWindow(object):
         self.imageViewer.setMinimumWidth(150)
 
         self.QTextEdit = EditButtonTextEdit(self.splitter)
-        self.QTextEdit.setStyleSheet("font-size: 12pt;")
+        font = self.QTextEdit.font()
+        font.setPointSize(12)
+        self.QTextEdit.setFont(font)
         self.QTextEdit.setMinimumWidth(150)
         self.QTextEdit.setReadOnly(True)
+        self.QTextEdit.document().setDefaultFont(font)
+
 
         self.splitter.setSizes([400, 400])
         self.topLayout.addWidget(self.splitter)
@@ -113,9 +118,23 @@ class Ui_MainWindow(object):
         self.menuOriginal.addAction(self.actionOriginalView)
         self.QTextEdit.viewButton.clicked.connect(lambda: self.actionOriginalView.trigger())
 
+        # --- Settings menu ---
+        self.menuSettings = QtWidgets.QMenu("Settings", MainWindow)
+        MainWindow.menuBar().addMenu(self.menuSettings)
+
+        self.actionIncreaseFont = QtGui.QAction("Increase Font", parent=MainWindow)
+        self.menuSettings.addAction(self.actionIncreaseFont)
+
+        self.actionDecreaseFont = QtGui.QAction("Decrease Font", parent=MainWindow)
+        self.menuSettings.addAction(self.actionDecreaseFont)
+
+
+
+
 
         self.menubar.addAction(self.menuFile.menuAction())
         self.menubar.addAction(self.menuEdit.menuAction())
+        self.menubar.addAction(self.menuSettings.menuAction())
         MainWindow.setMenuBar(self.menubar)
 
         self.statusbar = QtWidgets.QStatusBar(MainWindow)
