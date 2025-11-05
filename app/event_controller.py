@@ -37,6 +37,10 @@ class EventController:
         self.main.actionSaveChanges.triggered.connect(self.editor.save_changes)
         self.main.actionDiscardChanges.triggered.connect(self.editor.discard_changes)
 
+        self.main.actionIncreaseFont.triggered.connect(self.increaseFont)
+        self.main.actionDecreaseFont.triggered.connect(self.decreaseFont)
+        self.main.actionResetFont.triggered.connect(self.resetFont)
+
         self.main.bottomBar.set_page(0)
         self.main.bottomBar.set_max_page(self.max_page)
         self.main.bottomBar.setEnabled(False)
@@ -161,6 +165,9 @@ class EventController:
 
         self.editor.set_actions_enabled(True)
 
+
+
+
     def openImage(self) -> None:
         options = QFileDialog.Option.ReadOnly
         fileName, _ = QFileDialog.getOpenFileName(
@@ -217,3 +224,43 @@ class EventController:
         if event is not None:
             event.accept()
         QtWidgets.QApplication.quit()
+
+    def increaseFont(self):
+        print("increaseFont")
+        text_edit = self.main.QTextEdit
+        font = text_edit.font()
+        current_size = font.pointSize()
+
+        new_size = min(current_size + 1, 36)
+        font.setPointSize(new_size)
+        text_edit.setFont(font)
+
+        self._updateFontButtons(new_size)
+
+    def decreaseFont(self):
+        print("decreaseFont")
+        text_edit = self.main.QTextEdit
+        font = text_edit.font()
+        current_size = font.pointSize()
+
+        new_size = max(current_size - 1, 8)
+        font.setPointSize(new_size)
+        text_edit.setFont(font)
+
+        self._updateFontButtons(new_size)
+
+    def resetFont(self):
+        print("resetFont")
+        text_edit = self.main.QTextEdit
+        default_size = 12
+
+        font = text_edit.font()
+        font.setPointSize(default_size)
+        text_edit.setFont(font)
+
+        self.main.actionIncreaseFont.setEnabled(True)
+        self.main.actionDecreaseFont.setEnabled(True)
+
+    def _updateFontButtons(self, current_size: int):
+        self.main.actionIncreaseFont.setEnabled(current_size < 36)
+        self.main.actionDecreaseFont.setEnabled(current_size > 8)
