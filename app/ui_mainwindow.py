@@ -128,6 +128,9 @@ class Ui_MainWindow(object):
         self.actionDecreaseFont = QtGui.QAction("Decrease Font", parent=MainWindow)
         self.menuSettings.addAction(self.actionDecreaseFont)
 
+        self.actionResetFont = QtGui.QAction("Reset Font", parent=MainWindow)
+        self.menuSettings.addAction(self.actionResetFont)
+
 
 
 

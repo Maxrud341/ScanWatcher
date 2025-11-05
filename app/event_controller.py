@@ -39,6 +39,7 @@ class EventController:
 
         self.main.actionIncreaseFont.triggered.connect(self.increaseFont)
         self.main.actionDecreaseFont.triggered.connect(self.decreaseFont)
+        self.main.actionResetFont.triggered.connect(self.resetFont)
 
         self.main.bottomBar.set_page(0)
         self.main.bottomBar.set_max_page(self.max_page)
