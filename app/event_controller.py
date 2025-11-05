@@ -100,9 +100,9 @@ class EventController:
             return
         if page_number == self.current_page_number:
             return
-        self.load_page(self.year, page_number)
+        self.load_page(self.year, page_number, self.isOriginal)
 
-    def load_page(self, year: int, page_number: int, isOriginal: bool = False):
+    def load_page(self, year: int, page_number: int, isOriginal: bool = False, loadImage : bool = True):
         if not self._confirm_unsaved_changes():
             if self.current_page_number is not None:
                 self.main.bottomBar.set_page(self.current_page_number)
@@ -124,8 +124,9 @@ class EventController:
         self.current_page_number = page_number
         self.current_txt_path = None
 
-        if os.path.exists(img_file):
-            self.main.imageViewer.load_image(img_file)
+        if (os.path.exists(img_file)):
+            if loadImage:
+                self.main.imageViewer.load_image(img_file)
         else:
             QtWidgets.QMessageBox.warning(self.main, "Error", f"Cannot open image file:\n{img_file}")
 

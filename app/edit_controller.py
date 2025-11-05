@@ -136,7 +136,7 @@ class TextEditorManager:
             QtWidgets.QMessageBox.warning(self.main, "Error", "No page is currently loaded.")
             return
 
-        controller.load_page(controller.year, controller.current_page_number, isOriginal=True)
+        controller.load_page(controller.year, controller.current_page_number, isOriginal=True, loadImage=False)
         self.main.statusbar.showMessage("You are viewing the original text.")
 
     def exit_original_view(self):
@@ -149,7 +149,7 @@ class TextEditorManager:
         self.main.actionOriginalView.setText("View Original")
         controller.isOriginal = False
         if controller.year and controller.current_page_number:
-            controller.load_page(controller.year, controller.current_page_number)
+            controller.load_page(controller.year, controller.current_page_number, isOriginal=False, loadImage=False)
             self.main.statusbar.showMessage("Returned to edited version.")
         else:
             QtWidgets.QMessageBox.information(self.main, "Info", "No page is currently open.")
