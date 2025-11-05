@@ -6,7 +6,6 @@ from page_controller import PageController
 class EditButtonTextEdit(QtWidgets.QTextEdit):
     def __init__(self, parent=None):
         super().__init__(parent)
-        # Кнопка редактирования
         self.editButton = QtWidgets.QPushButton(self)
         self.editButton.setIcon(QtGui.QIcon("resourses/icons/pencil.png"))
         self.editButton.setIconSize(QtCore.QSize(20, 20))
@@ -14,7 +13,6 @@ class EditButtonTextEdit(QtWidgets.QTextEdit):
         self.editButton.setEnabled(False)
         self.editButton.raise_()
 
-        # Кнопка просмотра оригинала (расположена над editButton)
         self.viewButton = QtWidgets.QPushButton(self)
         self.viewButton.setIcon(QtGui.QIcon("resourses/icons/view.png"))
         self.viewButton.setIconSize(QtCore.QSize(20, 20))
@@ -24,9 +22,7 @@ class EditButtonTextEdit(QtWidgets.QTextEdit):
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
-        # editButton у нижнего левого края
         self.editButton.move(5, self.height() - 37)
-        # viewButton чуть выше editButton
         self.viewButton.move(5, self.height() - 74)
 
 
