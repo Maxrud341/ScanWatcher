@@ -13,6 +13,7 @@ class PageController(QtWidgets.QWidget):
 
         self.setMinimumSize(QtCore.QSize(782, 60))
         self.setMaximumSize(QtCore.QSize(16777215, 80))
+        self.setFixedHeight(80)
 
         self.layout = QtWidgets.QHBoxLayout(self)
         self.layout.setContentsMargins(300, 0, 300, -1)

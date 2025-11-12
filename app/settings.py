@@ -21,7 +21,7 @@ class SettingsWindow(QtWidgets.QMainWindow):
         grid_main = QtWidgets.QGridLayout(central)
 
         self.list_settings = QtWidgets.QListWidget()
-        self.list_settings.setMaximumWidth(250)
+        self.list_settings.setMaximumWidth(200)
         self.list_settings.addItem("Font Settings")
         grid_main.addWidget(self.list_settings, 0, 0, 2, 1)
 

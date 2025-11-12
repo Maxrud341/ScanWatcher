@@ -22,8 +22,8 @@ class EditButtonTextEdit(QtWidgets.QTextEdit):
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
-        self.editButton.move(5, self.height() - 37)
-        self.viewButton.move(5, self.height() - 74)
+        self.editButton.move(5, self.height() - 37-15)
+        self.viewButton.move(5, self.height() - 74-15)
 
 
 class Ui_MainWindow(object):
@@ -50,7 +50,7 @@ class Ui_MainWindow(object):
 
     def setupUi(self, MainWindow: QtWidgets.QMainWindow):
         MainWindow.setObjectName("MainWindow")
-        MainWindow.resize(800, 650)
+        MainWindow.resize(900, 700)
         self.centralWidget = QtWidgets.QWidget(MainWindow)
         self.verticalLayout = QtWidgets.QVBoxLayout(self.centralWidget)
 
