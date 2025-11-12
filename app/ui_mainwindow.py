@@ -115,20 +115,8 @@ class Ui_MainWindow(object):
         self.QTextEdit.viewButton.clicked.connect(lambda: self.actionOriginalView.trigger())
 
         # --- Settings menu ---
-        self.menuSettings = QtWidgets.QMenu("Settings", MainWindow)
-        MainWindow.menuBar().addMenu(self.menuSettings)
-
-        self.actionIncreaseFont = QtGui.QAction("Increase Font", parent=MainWindow)
-        self.menuSettings.addAction(self.actionIncreaseFont)
-
-        self.actionDecreaseFont = QtGui.QAction("Decrease Font", parent=MainWindow)
-        self.menuSettings.addAction(self.actionDecreaseFont)
-
-        self.actionResetFont = QtGui.QAction("Reset Font", parent=MainWindow)
-        self.menuSettings.addAction(self.actionResetFont)
-
-
-
+        self.menuSettings = QtWidgets.QMenu("Settings", self)
+        self.actionOpenSettings = self.menuSettings.addAction("Open Settings")
 
 
         self.menubar.addAction(self.menuFile.menuAction())

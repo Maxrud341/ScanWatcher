@@ -14,9 +14,6 @@ class TextEditorManager:
         self.main.actionSaveChanges.setEnabled(enabled)
         self.main.actionDiscardChanges.setEnabled(enabled)
         self.main.actionOriginalView.setEnabled(enabled)
-        self.main.actionIncreaseFont.setEnabled(enabled)
-        self.main.actionDecreaseFont.setEnabled(enabled)
-        self.main.actionResetFont.setEnabled(enabled)
         self.main.QTextEdit.editButton.setEnabled(enabled)
         self.main.QTextEdit.viewButton.setEnabled(enabled)
 

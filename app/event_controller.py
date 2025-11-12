@@ -1,15 +1,18 @@
 import os
 import glob
+import json
 from PyQt6 import QtWidgets
 from PyQt6.QtWidgets import QFileDialog, QMessageBox
 from PyQt6.QtGui import QShortcut, QKeySequence
 from app.contents import openContentsWindow
 from edit_controller import TextEditorManager
-
+from settings import SettingsWindow
+from PyQt6.QtGui import QFont, QTextCursor, QTextCharFormat
 
 class EventController:
     def __init__(self, main):
         self.main = main
+        self.settings_window = None
         self.base_dir = os.path.dirname(os.path.abspath(__file__))
         self.root_dir = os.path.dirname(self.base_dir)
 
@@ -37,9 +40,8 @@ class EventController:
         self.main.actionSaveChanges.triggered.connect(self.editor.save_changes)
         self.main.actionDiscardChanges.triggered.connect(self.editor.discard_changes)
 
-        self.main.actionIncreaseFont.triggered.connect(self.increaseFont)
-        self.main.actionDecreaseFont.triggered.connect(self.decreaseFont)
-        self.main.actionResetFont.triggered.connect(self.resetFont)
+        self.main.actionOpenSettings.triggered.connect(self.open_settings)
+        self.apply_font_config_at_startup()
 
         self.main.bottomBar.set_page(0)
         self.main.bottomBar.set_max_page(self.max_page)
@@ -225,42 +227,62 @@ class EventController:
             event.accept()
         QtWidgets.QApplication.quit()
 
-    def increaseFont(self):
-        print("increaseFont")
-        text_edit = self.main.QTextEdit
-        font = text_edit.font()
-        current_size = font.pointSize()
+    def open_settings(self):
+        if self.settings_window is None or not self.settings_window.isVisible():
+            self.settings_window = SettingsWindow(config_path="conf.json")
+            self.settings_window.config_saved.connect(self.on_config_saved)
+            self.settings_window.show()
+            self.settings_window.raise_()
+            self.settings_window.activateWindow()
+        else:
+            self.settings_window.raise_()
+            self.settings_window.activateWindow()
 
-        new_size = min(current_size + 1, 36)
-        font.setPointSize(new_size)
-        text_edit.setFont(font)
+    def on_config_saved(self, config):
+        if not hasattr(self.main, "QTextEdit") or self.main.QTextEdit is None:
+            print("No QTextEdit to apply config to.")
+            return
 
-        self._updateFontButtons(new_size)
+        try:
+            font_name = config.get("font", "Arial")
+            size = int(config.get("size", 12))
+            bold = bool(config.get("bold", False))
+            italic = bool(config.get("italic", False))
+            underline = bool(config.get("underline", False))
 
-    def decreaseFont(self):
-        print("decreaseFont")
-        text_edit = self.main.QTextEdit
-        font = text_edit.font()
-        current_size = font.pointSize()
 
-        new_size = max(current_size - 1, 8)
-        font.setPointSize(new_size)
-        text_edit.setFont(font)
+            qfont = QFont(font_name, size)
+            qfont.setBold(bold)
+            qfont.setItalic(italic)
+            qfont.setUnderline(underline)
 
-        self._updateFontButtons(new_size)
+            self.main.QTextEdit.setFont(qfont)
+            try:
+                self.main.QTextEdit.document().setDefaultFont(qfont)
+            except Exception:
+                pass
+            cursor = QTextCursor(self.main.QTextEdit.document())
+            cursor.beginEditBlock()
+            cursor.select(QTextCursor.SelectionType.Document)
+            char_fmt = QTextCharFormat()
+            char_fmt.setFont(qfont)
+            cursor.mergeCharFormat(char_fmt)
+            cursor.endEditBlock()
 
-    def resetFont(self):
-        print("resetFont")
-        text_edit = self.main.QTextEdit
-        default_size = 12
+            self.main.QTextEdit.setCurrentCharFormat(char_fmt)
 
-        font = text_edit.font()
-        font.setPointSize(default_size)
-        text_edit.setFont(font)
+            print("Applied font config to QTextEdit:", config)
 
-        self.main.actionIncreaseFont.setEnabled(True)
-        self.main.actionDecreaseFont.setEnabled(True)
+        except Exception as e:
+            print("Error applying font config:", e)
 
-    def _updateFontButtons(self, current_size: int):
-        self.main.actionIncreaseFont.setEnabled(current_size < 36)
-        self.main.actionDecreaseFont.setEnabled(current_size > 8)
+    def apply_font_config_at_startup(self):
+        config_path = "conf.json"
+        if not os.path.exists(config_path):
+            return
+        try:
+            with open(config_path, "r", encoding="utf-8") as f:
+                config = json.load(f)
+            self.on_config_saved(config)
+        except Exception as e:
+            print("Error loading font config at startup:", e)
