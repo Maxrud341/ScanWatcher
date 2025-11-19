@@ -1,0 +1,129 @@
+QMainWindow {
+    background-color: #181818;
+    color: #ffffff;
+}
+
+QWidget {
+    background-color: #181818;
+    color: #ffffff;
+}
+
+QTextEdit, QTextBrowser {
+    background-color: #1e1e1e;
+    color: #ffffff;
+    border: 1px solid #2c2c2c;
+    border-radius: 8px;
+    selection-background-color: #5865F2;
+    selection-color: #ffffff;
+    font-size: 12pt;
+}
+
+ImageViewer, QWidget#imageViewer {
+    background-color: #212121;
+    border: 1px solid #2c2c2c;
+    border-radius: 8px;
+}
+
+QLineEdit, QSpinBox, QComboBox {
+    background-color: #1e1e1e;
+    color: #ffffff;
+    border: 1px solid #2c2c2c;
+    border-radius: 8px;
+    padding: 6px 8px;
+}
+
+QPushButton {
+    background-color: #3f6bb5;
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 8px 14px;
+    border: 1px solid rgba(0,0,0,0.15);
+}
+
+QPushButton:hover {
+    background-color: #5b83c9;
+}
+
+QPushButton:pressed {
+    background-color: #385382;
+}
+
+QPushButton:disabled {
+    background-color: #2e3134;
+    color: #c3c6c8;
+    border: 1px solid #3a3a3a;
+}
+
+QPushButton#accentButton {
+    background-color: #4da8ff;
+    color: #000000;
+}
+
+QPushButton#accentButton:hover {
+    background-color: #3399ff;
+}
+
+QPushButton#dangerButton {
+    background-color: #be3144;
+    color: #ffffff;
+}
+
+QPushButton#dangerButton:hover {
+    background-color: #9a2737;
+}
+
+QToolButton {
+    background: transparent;
+    border: none;
+}
+
+QStatusBar {
+    background-color: transparent;
+    color: #ffffff;
+    border-top: 1px solid rgba(255,255,255,0.03);
+}
+
+QMenuBar {
+    background-color: transparent;
+    color: #ffffff;
+}
+
+QMenu {
+    background-color: #1e1e1e;
+    color: #ffffff;
+    border: 1px solid #2c2c2c;
+    border-radius: 6px;
+}
+
+QMenu::item:selected {
+    background-color: rgba(88,101,242,0.15);
+}
+
+QScrollBar:vertical, QScrollBar:horizontal {
+    background: #181818;
+    width: 12px;
+    height: 12px;
+    border-radius: 6px;
+    margin: 0px;
+}
+
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+    background: #333333;
+    border-radius: 6px;
+    min-height: 20px;
+    min-width: 20px;
+}
+
+QScrollBar::handle:vertical:pressed, QScrollBar::handle:horizontal:pressed {
+    background: #1f1f1f;
+}
+
+QScrollBar::add-line, QScrollBar::sub-line {
+    background: none;
+    height: 0px;
+    width: 0px;
+}
+
+QScrollBar::add-page, QScrollBar::sub-page {
+    background: #181818;
+}

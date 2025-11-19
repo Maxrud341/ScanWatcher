@@ -1,6 +1,7 @@
 # main.py
 import sys
 from PyQt6 import QtWidgets
+from pathlib import Path
 from app.ui_mainwindow import Ui_MainWindow
 from app.event_controller import EventController
 
@@ -14,7 +15,12 @@ class MainController(QtWidgets.QMainWindow, Ui_MainWindow):
 if __name__ == "__main__":
     app = QtWidgets.QApplication(sys.argv)
     window = MainController()
+    qss_file = Path("resourses/styles/main_dark.qss")
+    if qss_file.exists():
+        with qss_file.open("r", encoding="utf-8") as f:
+            app.setStyleSheet(f.read())
     window.setWindowTitle("Scan Watcher")
     window.show()
     sys.exit(app.exec())
+
 

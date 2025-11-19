@@ -39,8 +39,8 @@ class SettingsWindow(QtWidgets.QMainWindow):
         hbox.addStretch()
         self.btn_ok = QtWidgets.QPushButton("Ok")
         self.btn_cancel = QtWidgets.QPushButton("Cancel")
-        self.btn_ok.setFixedSize(80, 25)
-        self.btn_cancel.setFixedSize(80, 25)
+        self.btn_ok.setFixedSize(80, 35)
+        self.btn_cancel.setFixedSize(80, 35)
         hbox.addWidget(self.btn_ok)
         hbox.addWidget(self.btn_cancel)
         grid_main.addWidget(button_frame, 2, 2, 1, 1)
@@ -92,14 +92,8 @@ class SettingsWindow(QtWidgets.QMainWindow):
                     self._emitted = True
                 event.accept()
             elif ret == QtWidgets.QMessageBox.StandardButton.No:
-                if not self._emitted:
-                    self.config_saved.emit(current_config.copy())
-                    self._emitted = True
                 event.accept()
             else:
                 event.ignore()
         else:
-            if not self._emitted:
-                self.config_saved.emit(current_config.copy())
-                self._emitted = True
             event.accept()

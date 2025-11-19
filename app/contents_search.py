@@ -45,7 +45,6 @@ def _restore_full(ui) -> None:
 
 
 def _apply_filter(ui, query: str) -> None:
-    """Filter chapters and highlight matches."""
     if not hasattr(ui, "data"):
         return
 
@@ -72,9 +71,10 @@ def _apply_filter(ui, query: str) -> None:
             text_html = f"<b>{year} – {page}</b> – {highlighted_title}"
 
             btn = QtWidgets.QPushButton()
-            btn.setStyleSheet("text-align: left; padding: 0; margin: 2px;")
+            btn.setFlat(True)
             btn.setCursor(QtCore.Qt.CursorShape.PointingHandCursor)
             btn.setSizePolicy(QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Fixed)
+
 
             layout = QtWidgets.QHBoxLayout(btn)
             layout.setContentsMargins(6, 0, 3, 0)
@@ -86,6 +86,8 @@ def _apply_filter(ui, query: str) -> None:
             lbl.setWordWrap(False)
             lbl.setTextInteractionFlags(QtCore.Qt.TextInteractionFlag.NoTextInteraction)
             lbl.setSizePolicy(QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Fixed)
+            lbl.setAttribute(QtCore.Qt.WidgetAttribute.WA_TranslucentBackground, True)
+            lbl.setStyleSheet("background: transparent;")
 
             layout.addWidget(lbl)
             btn.setMinimumHeight(lbl.sizeHint().height() + 4)
