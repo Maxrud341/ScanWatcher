@@ -1,7 +1,7 @@
 import os
 import glob
 import json
-from PyQt6 import QtWidgets
+from PyQt6 import QtWidgets, QtGui, QtCore
 from PyQt6.QtWidgets import QFileDialog, QMessageBox
 from PyQt6.QtGui import QShortcut, QKeySequence
 from app.contents import openContentsWindow
@@ -286,3 +286,50 @@ class EventController:
             self.on_config_saved(config)
         except Exception as e:
             print("Error loading font config at startup:", e)
+
+    def highlight_text(self, text: str):
+        if not text.strip():
+            return
+
+        editor = self.main.QTextEdit
+        doc = editor.document()
+
+        highlight_format = QtGui.QTextCharFormat()
+        highlight_format.setBackground(QtGui.QColor("yellow"))
+        highlight_format.setForeground(QtGui.QColor("black"))
+
+        normal_format = QtGui.QTextCharFormat()
+        normal_format.setBackground(QtGui.QBrush())
+        normal_format.setForeground(QtGui.QColor("white"))
+
+        matches = []
+        cursor = QtGui.QTextCursor(doc)
+
+        while True:
+            cursor = doc.find(text, cursor)
+            if cursor.isNull():
+                break
+            matches.append((cursor.selectionStart(), cursor.selectionEnd()))
+
+        if not matches:
+            return
+
+        cursor = QtGui.QTextCursor(doc)
+        cursor.beginEditBlock()
+        for start, end in matches:
+            cursor.setPosition(start)
+            cursor.setPosition(end, QtGui.QTextCursor.MoveMode.KeepAnchor)
+            cursor.mergeCharFormat(highlight_format)
+        cursor.endEditBlock()
+
+        def remove_highlight():
+            cursor = QtGui.QTextCursor(doc)
+            cursor.beginEditBlock()
+            for start, end in matches:
+                cursor.setPosition(start)
+                cursor.setPosition(end, QtGui.QTextCursor.MoveMode.KeepAnchor)
+                cursor.mergeCharFormat(normal_format)
+            cursor.endEditBlock()
+
+        QtCore.QTimer.singleShot(10 * 1000, remove_highlight)
+

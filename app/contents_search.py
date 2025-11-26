@@ -91,7 +91,8 @@ def _apply_filter(ui, query: str) -> None:
 
             layout.addWidget(lbl)
             btn.setMinimumHeight(lbl.sizeHint().height() + 4)
-            btn.clicked.connect(partial(ui.chapter_clicked, year, page, title))
+            btn.clicked.connect(partial(ui.chapter_clicked, year, page, title, text))
+            print(1)
 
             ui.rightLayout.insertWidget(ui.rightLayout.count() - 1, btn)
             ui.chapter_buttons.append(btn)
@@ -110,15 +111,26 @@ class LineEditFilter(QtCore.QObject):
 
 
 def bind_search(ui) -> None:
-    """Attach search handler to line edit with Czech placeholder and focus handling."""
     if not hasattr(ui, "lineEdit"):
         raise AttributeError("UI instance has no 'lineEdit' attribute")
 
     ui.lineEdit.setPlaceholderText("Zadejte text pro hledání…")
-    ui.lineEdit.textChanged.connect(lambda text: _apply_filter(ui, text))
+
+
+    ui._search_timer = QtCore.QTimer()
+    ui._search_timer.setSingleShot(True)
+    ui._search_timer.setInterval(500)
+
+    def on_text_changed(text):
+        ui._search_timer.stop()
+        ui._search_timer.timeout.connect(lambda: _apply_filter(ui, text))
+        ui._search_timer.start()
+
+    ui.lineEdit.textChanged.connect(on_text_changed)
 
     ui._lineEdit_filter = LineEditFilter(ui)
     ui.lineEdit.installEventFilter(ui._lineEdit_filter)
+
 
 
 

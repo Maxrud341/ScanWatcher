@@ -103,9 +103,12 @@ class Ui_Contents(object):
             self.rightLayout.insertWidget(self.rightLayout.count() - 1, btn)
             self.chapter_buttons.append(btn)
 
-    def chapter_clicked(self, year, page, title):
+    def chapter_clicked(self, year, page, title, text = None):
         if hasattr(self.main_window, "event_controller") and self.main_window.event_controller is not None:
             self.main_window.event_controller.load_page(year, page)
+            print(2)
+            if text != None: self.main_window.event_controller.highlight_text(text)
+            print(3)
         else:
             self.main_window.load_page(year, page)
         self.main_window.raise_()
