@@ -1,6 +1,7 @@
 from PyQt6 import QtWidgets
 from PyQt6.QtWidgets import QMessageBox
 from PyQt6.QtGui import QIcon
+import os
 
 
 class TextEditorManager:
@@ -8,14 +9,18 @@ class TextEditorManager:
         self.controller = controller
         self.main = controller.main
         self.isEditing = False
+        self.isTranslating = False
 
     def set_actions_enabled(self, enabled: bool):
         self.main.actionStartEditing.setEnabled(enabled)
         self.main.actionSaveChanges.setEnabled(enabled)
         self.main.actionDiscardChanges.setEnabled(enabled)
         self.main.actionOriginalView.setEnabled(enabled)
+        self.main.actionToggleTranslate.setEnabled(enabled)
+
         self.main.QTextEdit.editButton.setEnabled(enabled)
         self.main.QTextEdit.viewButton.setEnabled(enabled)
+        self.main.QTextEdit.translateButton.setEnabled(enabled)
 
 
     def start_editing(self):
@@ -67,6 +72,12 @@ class TextEditorManager:
         else:
             self.start_editing()
 
+    def toggle_translate(self):
+        if self.isTranslating:
+            self.stop_translate()
+        else:
+            self.start_translate()
+
     def save_changes(self):
         if getattr(self.controller, "isOriginal", False):
             if not self._confirm_save_original():
@@ -79,27 +90,46 @@ class TextEditorManager:
             return
 
         controller = self.controller
-        if controller.current_base_name and controller.data_path:
-            new_name = f"{controller.current_base_name}_new.txt"
-            new_path = controller.data_path + "/" + new_name
-        elif controller.current_txt_path:
-            base, ext = controller.current_txt_path.rsplit(".", 1)
-            new_path = base + "_new." + ext
+
+        if getattr(controller, 'isTranslated', False):
+            if controller.current_base_name and controller.data_path:
+                new_name = f"{controller.current_base_name}_CZ_new.txt"
+                new_path = os.path.join(controller.data_path + "_CZ", new_name)
+            elif controller.current_txt_path:
+                base, ext = controller.current_txt_path.rsplit(".", 1)
+                new_path = base + "_new." + ext
+            else:
+                QtWidgets.QMessageBox.warning(self.main, "Error", "No loaded file to save.")
+                return
         else:
-            QtWidgets.QMessageBox.warning(self.main, "Error", "No loaded file to save.")
-            return
+            if controller.current_base_name and controller.data_path:
+                new_name = f"{controller.current_base_name}_new.txt"
+                new_path = os.path.join(controller.data_path, new_name)
+            elif controller.current_txt_path:
+                base, ext = controller.current_txt_path.rsplit(".", 1)
+                new_path = base + "_new." + ext
+            else:
+                QtWidgets.QMessageBox.warning(self.main, "Error", "No loaded file to save.")
+                return
 
         try:
+            dirpath = os.path.dirname(new_path)
+            if not os.path.exists(dirpath):
+                os.makedirs(dirpath, exist_ok=True)
+
             with open(new_path, "w", encoding="utf-8") as f:
                 f.write(text)
+
             controller.unsaved_changes = False
             controller.last_loaded_text = text
             controller.current_txt_path = new_path
             controller.isOriginal = False
+
             self.exit_original_view()
             self.stop_editing()
-            self.main.statusbar.showMessage(f"Saved to {new_path.split('/')[-1]}")
-            print(f"Save Changes triggered: {new_path}")
+
+            self.main.statusbar.showMessage(f"Saved to {os.path.basename(new_path)}")
+
         except Exception as e:
             QtWidgets.QMessageBox.warning(self.main, "Error", f"Cannot save file:\n{e}")
 
@@ -131,13 +161,22 @@ class TextEditorManager:
         if not controller._confirm_unsaved_changes():
             return
 
-        self.main.actionOriginalView.setText("Exit Original View")
-        self.main.QTextEdit.viewButton.setIcon(QIcon("resourses/icons/eyebrow.png"))
         if controller.current_page_number is None or controller.year is None:
             QtWidgets.QMessageBox.warning(self.main, "Error", "No page is currently loaded.")
             return
 
-        controller.load_page(controller.year, controller.current_page_number, isOriginal=True, loadImage=False)
+        controller.isOriginal = True
+        self.main.actionOriginalView.setText("Exit Original View")
+        self.main.QTextEdit.viewButton.setIcon(QIcon("resourses/icons/eyebrow.png"))
+
+        controller.load_page(
+            controller.year,
+            controller.current_page_number,
+            isOriginal=True,
+            loadImage=False,
+            isTranslated = controller.isTranslated
+        )
+
         self.main.statusbar.showMessage("You are viewing the original text.")
 
     def exit_original_view(self):
@@ -150,7 +189,73 @@ class TextEditorManager:
         self.main.actionOriginalView.setText("View Original")
         controller.isOriginal = False
         if controller.year and controller.current_page_number:
-            controller.load_page(controller.year, controller.current_page_number, isOriginal=False, loadImage=False)
+            controller.load_page(controller.year, controller.current_page_number, isOriginal=False, loadImage=False, isTranslated = controller.isTranslated)
             self.main.statusbar.showMessage("Returned to edited version.")
         else:
             QtWidgets.QMessageBox.information(self.main, "Info", "No page is currently open.")
+
+    def start_translate(self):
+        controller = self.controller
+
+
+        if controller.year is None or controller.current_page_number is None:
+            QMessageBox.information(self.main, "Info", "No page is currently open.")
+            return
+
+        if not controller._confirm_unsaved_changes():
+            return
+
+        if self.isTranslating:
+            return
+
+        self.isTranslating = True
+        try:
+            self.main.actionToggleTranslate.setText("Stop Translate")
+        except Exception:
+            pass
+
+
+        is_original = getattr(controller, "isOriginal", False)
+        try:
+            controller.load_page(
+                controller.year,
+                controller.current_page_number,
+                isOriginal=is_original,
+                loadImage=False,
+                isTranslated = True
+            )
+            self.main.QTextEdit.translateButton.setText("CZ")
+            self.main.statusbar.showMessage("Translation view enabled.")
+        except Exception as e:
+            QMessageBox.warning(self.main, "Error", f"Cannot switch to translate view:\n{e}")
+            self.isTranslating = False
+
+    def stop_translate(self):
+        controller = self.controller
+
+        if not self.isTranslating:
+            return
+
+        if not controller._confirm_unsaved_changes():
+            return
+
+        self.isTranslating = False
+        try:
+            self.main.actionToggleTranslate.setText("Translate")
+        except Exception:
+            pass
+
+        is_original = getattr(controller, "isOriginal", False)
+        try:
+            controller.load_page(
+                controller.year,
+                controller.current_page_number,
+                isOriginal=is_original,
+                loadImage=False,
+                isTranslated = False
+            )
+            self.main.QTextEdit.translateButton.setText("DE")
+            self.main.statusbar.showMessage("Translation view disabled.")
+        except Exception as e:
+            QMessageBox.warning(self.main, "Error", f"Cannot exit translate view:\n{e}")
+            self.isTranslating = True

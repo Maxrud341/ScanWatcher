@@ -1,5 +1,5 @@
 from PyQt6 import QtCore, QtGui, QtWidgets
-from PyQt6.QtWidgets import QSizePolicy
+from PyQt6.QtWidgets import QApplication
 from image_viewer import ImageViewer
 from page_controller import PageController
 
@@ -20,14 +20,25 @@ class EditButtonTextEdit(QtWidgets.QTextEdit):
         self.viewButton.setEnabled(False)
         self.viewButton.raise_()
 
+        self.translateButton = QtWidgets.QPushButton("DE", self)
+        self.translateButton.setFixedSize(32, 32)
+        self.translateButton.setEnabled(False)
+        font = QApplication.font()
+        font.setBold(True)
+        self.translateButton.setFont(font)
+        self.translateButton.setStyleSheet("color: black; font-weight: bold;")
+        self.translateButton.setStyleSheet("QPushButton { padding: 5px; }")
+        self.translateButton.raise_()
+
     def resizeEvent(self, event):
         super().resizeEvent(event)
-        self.editButton.move(5, self.height() - 37-15)
-        self.viewButton.move(5, self.height() - 74-15)
-
+        self.editButton.move(5, self.height() - 37 - 15)
+        self.viewButton.move(5, self.height() - 74 - 15)
+        self.translateButton.move(5, self.height() - 111 - 15)
 
 class Ui_MainWindow(object):
     def __init__(self):
+        self.actionToggleTranslate = None
         self.actionSaveChanges = None
         self.actionStartEditing = None
         self.menuEdit = None
@@ -99,6 +110,11 @@ class Ui_MainWindow(object):
         self.actionStartEditing = QtGui.QAction("Start Editing", parent=MainWindow)
         self.QTextEdit.editButton.clicked.connect(lambda: self.actionStartEditing.trigger())
         self.menuEdit.addAction(self.actionStartEditing)
+
+        self.actionToggleTranslate = QtGui.QAction("Translate", parent=MainWindow)
+        self.QTextEdit.translateButton.clicked.connect(lambda: self.actionToggleTranslate.trigger())
+        self.menuEdit.addAction(self.actionToggleTranslate)
+
 
         self.actionSaveChanges = QtGui.QAction("Save Changes", parent=MainWindow)
         self.menuEdit.addAction(self.actionSaveChanges)

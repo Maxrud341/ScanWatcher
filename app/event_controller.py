@@ -11,6 +11,7 @@ from PyQt6.QtGui import QFont, QTextCursor, QTextCharFormat
 
 class EventController:
     def __init__(self, main):
+
         self.main = main
         self.settings_window = None
         self.base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -29,6 +30,7 @@ class EventController:
         self.unsaved_changes = False
 
         self.isOriginal = False
+        self.isTranslated = False
 
         self.editor = TextEditorManager(self)
 
@@ -39,6 +41,7 @@ class EventController:
         self.main.actionStartEditing.triggered.connect(self.editor.toggle_editing)
         self.main.actionSaveChanges.triggered.connect(self.editor.save_changes)
         self.main.actionDiscardChanges.triggered.connect(self.editor.discard_changes)
+        self.main.actionToggleTranslate.triggered.connect(self.editor.toggle_translate)
 
         self.main.actionOpenSettings.triggered.connect(self.open_settings)
         self.apply_font_config_at_startup()
@@ -106,9 +109,10 @@ class EventController:
             return
         if page_number == self.current_page_number:
             return
-        self.load_page(self.year, page_number, self.isOriginal)
+        self.load_page(self.year, page_number, self.isOriginal, True ,self.isTranslated)
 
-    def load_page(self, year: int, page_number: int, isOriginal: bool = False, loadImage : bool = True):
+    def load_page(self, year: int, page_number: int, isOriginal: bool = False, loadImage: bool = True,
+                  isTranslated: bool = False):
         if not self._confirm_unsaved_changes():
             if self.current_page_number is not None:
                 self.main.bottomBar.set_page(self.current_page_number)
@@ -119,18 +123,23 @@ class EventController:
         self.year = year
         self.data_path = self._get_year_path(year)
         self.isOriginal = isOriginal
-
+        self.isTranslated = isTranslated
 
         base_name = f"r{year}_s{page_number:03d}"
+
         img_file = os.path.join(self.data_path, base_name + ".jpg")
-        txt_file = os.path.join(self.data_path, base_name + ".txt")
-        new_txt_file = os.path.join(self.data_path, base_name + "_new.txt")
+        if not isTranslated:
+            txt_file = os.path.join(self.data_path, base_name + ".txt")
+            new_txt_file = os.path.join(self.data_path, base_name + "_new.txt")
+        else:
+            txt_file = os.path.join(self.data_path + "_CZ", base_name + "_CZ" + ".txt")
+            new_txt_file = os.path.join(self.data_path + "_CZ", base_name + "_CZ" + "_new.txt")
 
         self.current_base_name = base_name
         self.current_page_number = page_number
         self.current_txt_path = None
 
-        if (os.path.exists(img_file)):
+        if os.path.exists(img_file):
             if loadImage:
                 self.main.imageViewer.load_image(img_file)
         else:
@@ -158,7 +167,8 @@ class EventController:
             self.last_loaded_text = ""
             self.current_txt_path = None
             self.unsaved_changes = False
-            QtWidgets.QMessageBox.warning(self.main, "Error", f"Text file not found:\n{txt_file}")
+            if not isTranslated:
+                QtWidgets.QMessageBox.warning(self.main, "Error", f"Text file not found:\n{txt_file}")
 
         self.max_page = self.get_max_page(year)
         self.main.bottomBar.set_max_page(self.max_page)
@@ -167,8 +177,14 @@ class EventController:
 
         self.editor.set_actions_enabled(True)
 
-
-
+        translated_path = os.path.join(self.root_dir, "resourses", "data", f"r{year}_CZ")
+        if os.path.exists(translated_path):
+            self.main.actionToggleTranslate.setEnabled(True)
+            self.main.QTextEdit.translateButton.setEnabled(True)
+        else:
+            self.isTranslated = False
+            self.main.actionToggleTranslate.setEnabled(False)
+            self.main.QTextEdit.translateButton.setEnabled(False)
 
     def openImage(self) -> None:
         options = QFileDialog.Option.ReadOnly

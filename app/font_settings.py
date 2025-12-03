@@ -113,6 +113,7 @@ class FontSettingsWidget(QtWidgets.QFrame):
         qfont.setUnderline(underline)
         self.line_sample.setFont(qfont)
 
+
         self.config.update({
             "font": font_name,
             "size": size,
