@@ -110,7 +110,7 @@ class Ui_Contents(object):
             if text != None: self.main_window.event_controller.highlight_text(text)
             print(3)
         else:
-            self.main_window.load_page(year, page)
+            self.main_window.load_page(year, page, False, True, False)
         self.main_window.raise_()
 
     def retranslateUi(self, Form):

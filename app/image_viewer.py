@@ -1,64 +1,150 @@
-# image_viewer.py
-from PyQt6.QtWidgets import QGraphicsView, QGraphicsScene, QGraphicsPixmapItem, QMessageBox
+from PyQt6.QtWidgets import QGraphicsView, QGraphicsScene, QGraphicsPixmapItem, QMessageBox, QComboBox, QTextBrowser
 from PyQt6.QtGui import QImage, QPixmap, QPainter, QWheelEvent, QResizeEvent
 from PyQt6.QtCore import Qt
+import os
 
 
 class ImageViewer(QGraphicsView):
     def __init__(self, parent=None):
-        """Initialize image viewer."""
         super().__init__(parent)
         self.base_scale: float | None = None
 
-        # Rendering hints
+        self.event_controller = None
+
+        self.mode_combo = QComboBox(self)
+        self.mode_combo.addItems(["Obrázek", "Německý text", "Český text"])
+        self.mode_combo.setCurrentIndex(0)
+        self.mode_combo.setToolTip("Vyberte režim zobrazení")
+        self.mode_combo.setEnabled(False)
+        self.mode_combo.currentIndexChanged.connect(self._on_mode_changed)
+        self.mode_combo.raise_()
+
+        self.text_browser = QTextBrowser(self)
+        self.text_browser.hide()
+        self.text_browser.setReadOnly(True)
+        self.text_browser.raise_()
+
         self.setRenderHint(QPainter.RenderHint.Antialiasing)
         self.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
         self.setDragMode(QGraphicsView.DragMode.ScrollHandDrag)
 
-        # Scrollbars
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
         self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
 
-        # Scene setup
         self.setScene(QGraphicsScene(self))
         self.pixmap_item: QGraphicsPixmapItem | None = None
 
-        # Zoom settings
         self.scale_factor: float = 1.0
         self.min_scale: float = 0.7
         self.max_scale: float = 7.0
         self.setTransformationAnchor(QGraphicsView.ViewportAnchor.AnchorUnderMouse)
 
+    def get_event_controller(self):
+        if self.event_controller is not None:
+            return self.event_controller
+        parent_window = self.parent()
+        while parent_window and not hasattr(parent_window, "event_controller"):
+            parent_window = parent_window.parent()
+        self.event_controller = getattr(parent_window, "event_controller", None)
+        return self.event_controller
+
+    def _on_mode_changed(self, index: int):
+        mode = self.mode_combo.currentText()
+        if mode == "Obrázek":
+            self._show_image_mode()
+        else:
+            ev = self.get_event_controller()
+            if ev is None:
+                QMessageBox.warning(self, "Chyba", "Event controller nenalezen.")
+                self.mode_combo.setCurrentIndex(0)
+                return
+            base = getattr(ev, "current_base_name", None)
+            data_path = getattr(ev, "data_path", None)
+            if not base or not data_path:
+                QMessageBox.warning(self, "Chyba", "Není vybrána stránka (current_base_name nebo data_path chybí).")
+                self.mode_combo.setCurrentIndex(0)
+                return
+            if mode == "Německý text":
+                txt_file = os.path.join(data_path, base + ".txt")
+            else:
+                txt_file = os.path.join(data_path + "_CZ", base + "_CZ" + ".txt")
+            self._show_text_file(txt_file)
+
+    def _show_image_mode(self):
+        self.text_browser.hide()
+        if self.pixmap_item is not None:
+            self.pixmap_item.setVisible(True)
+            img_rect = self.pixmap_item.boundingRect()
+            margin_w = self.viewport().width()
+            margin_h = self.viewport().height()
+            self.scene().setSceneRect(-margin_w, -margin_h, img_rect.width() + 2 * margin_w,
+                                      img_rect.height() + 2 * margin_h)
+
+            self.resetTransform()
+            self.scale_factor = 1.0
+            view_rect = self.viewport().rect()
+            scale_x = view_rect.width() / img_rect.width()
+            scale_y = view_rect.height() / img_rect.height()
+            self.base_scale = min(scale_x, scale_y, 1.0) * 0.9
+            total_scale = (self.base_scale or 1.0) * self.scale_factor
+            self.scale(total_scale, total_scale)
+            self.centerOn(img_rect.center())
+
+        self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
+        self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
+        self.mode_combo.raise_()
+
+    def _show_text_file(self, path: str):
+        if not os.path.exists(path):
+            QMessageBox.warning(self, "Chyba", f"Soubor nenalezen:\n{path}")
+            self.mode_combo.setCurrentIndex(0)
+            return
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                content = f.read()
+        except Exception as e:
+            QMessageBox.warning(self, "Chyba", f"Nepodařilo se otevřít {path}:\n{e}")
+            self.mode_combo.setCurrentIndex(0)
+            return
+
+        if self.pixmap_item is not None:
+            self.pixmap_item.setVisible(False)
+
+        self.text_browser.setPlainText(content)
+        self.text_browser.show()
+        self.text_browser.setGeometry(self.rect())
+        self.text_browser.raise_()
+        self.mode_combo.raise_()
+        self.resetTransform()
+        self.scale_factor = 1.0
+
+        self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+
     def load_image(self, fileName: str) -> None:
-        """Load and display an image."""
         image = QImage(fileName)
         if image.isNull():
-            QMessageBox.information(self, "Image Viewer", f"Cannot load {fileName}")
+            QMessageBox.information(self, "Image Viewer", f"Nepodařilo se načíst {fileName}")
             return
 
         pixmap = QPixmap.fromImage(image)
 
-        # Reset transformation
         self.resetTransform()
         self.scale_factor = 1.0
 
-        # Clear old scene and add image
+        if self.text_browser.isVisible():
+            self.text_browser.hide()
+
         self.scene().clear()
         self.pixmap_item = QGraphicsPixmapItem(pixmap)
         self.scene().addItem(self.pixmap_item)
 
-        # Add margins around image
+        img_rect = self.pixmap_item.boundingRect()
         margin_w = self.viewport().width()
         margin_h = self.viewport().height()
-        self.scene().setSceneRect(
-            -margin_w, -margin_h,
-            pixmap.width() + 2 * margin_w,
-            pixmap.height() + 2 * margin_h
-        )
+        self.scene().setSceneRect(-margin_w, -margin_h, img_rect.width() + 2 * margin_w, img_rect.height() + 2 * margin_h)
 
-        # Fit image to view
         view_rect = self.viewport().rect()
-        img_rect = self.pixmap_item.boundingRect()
         scale_x = view_rect.width() / img_rect.width()
         scale_y = view_rect.height() / img_rect.height()
         self.base_scale = min(scale_x, scale_y, 1.0) * 0.9
@@ -67,9 +153,13 @@ class ImageViewer(QGraphicsView):
         self.scale(total_scale, total_scale)
         self.centerOn(img_rect.center())
 
+        self.mode_combo.setEnabled(True)
+        if self.mode_combo.currentText() != "Obrázek":
+            self.mode_combo.setCurrentIndex(0)
+        self.mode_combo.raise_()
+
     def wheelEvent(self, event: QWheelEvent) -> None:
-        """Zoom image with mouse wheel."""
-        if self.pixmap_item is None:
+        if self.pixmap_item is None or self.mode_combo.currentText() != "Obrázek":
             return
 
         factor = 1.1 if event.angleDelta().y() > 0 else 0.9
@@ -81,20 +171,28 @@ class ImageViewer(QGraphicsView):
         self.scale_factor = new_scale
 
     def resizeEvent(self, event: QResizeEvent) -> None:
-        """Keep image scaled when window resizes."""
         super().resizeEvent(event)
-        if self.pixmap_item is None:
-            return
+        margin = 8
 
-        view_rect = self.viewport().rect()
-        img_rect = self.pixmap_item.boundingRect()
-        if img_rect.width() <= 0 or img_rect.height() <= 0:
-            return
+        combo_w = self.mode_combo.sizeHint().width()
+        combo_h = self.mode_combo.sizeHint().height()
+        vp_rect = self.viewport().rect()
+        self.mode_combo.setGeometry(margin, vp_rect.height() - combo_h - margin, combo_w, combo_h)
+        self.mode_combo.raise_()
 
-        scale_x = view_rect.width() / img_rect.width()
-        scale_y = view_rect.height() / img_rect.height()
-        self.base_scale = min(scale_x, scale_y, 1.0) * 0.9
-
-        total = (self.base_scale or 1.0) * self.scale_factor
-        self.resetTransform()
-        self.scale(total, total)
+        if self.text_browser.isVisible():
+            self.text_browser.setGeometry(self.rect())
+            self.text_browser.raise_()
+            self.mode_combo.raise_()
+        elif self.pixmap_item is not None:
+            img_rect = self.pixmap_item.boundingRect()
+            if img_rect.width() <= 0 or img_rect.height() <= 0:
+                return
+            view_rect = self.viewport().rect()
+            scale_x = view_rect.width() / img_rect.width()
+            scale_y = view_rect.height() / img_rect.height()
+            self.base_scale = min(scale_x, scale_y, 1.0) * 0.9
+            total = (self.base_scale or 1.0) * self.scale_factor
+            self.resetTransform()
+            self.scale(total, total)
+            self.mode_combo.raise_()

@@ -124,6 +124,8 @@ class EventController:
         self.data_path = self._get_year_path(year)
         self.isOriginal = isOriginal
         self.isTranslated = isTranslated
+        if not isTranslated: self.editor.stop_translate()
+        else: self.editor.start_translate()
 
         base_name = f"r{year}_s{page_number:03d}"
 
@@ -348,4 +350,5 @@ class EventController:
             cursor.endEditBlock()
 
         QtCore.QTimer.singleShot(10 * 1000, remove_highlight)
+
 
