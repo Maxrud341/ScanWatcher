@@ -5,11 +5,21 @@ from .contents_search import bind_search
 
 class Ui_Contents(object):
     def __init__(self):
+        self.mainLayout = None
         self.main_window = None
         self.data = {}
         self.year_buttons = []
         self.chapter_buttons = []
         self.current_year = None
+
+        self.lineEdit = None
+        self.horizontalLayout = None
+        self.leftScrollArea = None
+        self.leftWidget = None
+        self.leftLayout = None
+        self.rightScrollArea = None
+        self.rightWidget = None
+        self.rightLayout = None
 
     def setupUi(self, Form):
         Form.setObjectName("Form")

@@ -80,12 +80,13 @@ QToolButton {
 QStatusBar {
     background-color: transparent;
     color: #ffffff;
-    border-top: 1px solid rgba(255,255,255,0.03);
+    border-top: 1px solid #2c2c2c;
 }
 
 QMenuBar {
-    background-color: transparent;
+    background-color: #2d2d2d;
     color: #ffffff;
+
 }
 
 QMenu {
@@ -95,8 +96,14 @@ QMenu {
     border-radius: 6px;
 }
 
+
+
+QMenuBar::item:selected {
+    background-color: #333333;
+}
+
 QMenu::item:selected {
-    background-color: rgba(88,101,242,0.15);
+    background-color: #2d2d2d;
 }
 
 QScrollBar:vertical, QScrollBar:horizontal {

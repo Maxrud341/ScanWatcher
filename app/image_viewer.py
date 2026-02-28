@@ -2,7 +2,7 @@ from PyQt6.QtWidgets import QGraphicsView, QGraphicsScene, QGraphicsPixmapItem, 
 from PyQt6.QtGui import QImage, QPixmap, QPainter, QWheelEvent, QResizeEvent
 from PyQt6.QtCore import Qt
 import os
-
+from PyQt6 import  QtGui
 
 class ImageViewer(QGraphicsView):
     def __init__(self, parent=None):
@@ -48,8 +48,9 @@ class ImageViewer(QGraphicsView):
         self.event_controller = getattr(parent_window, "event_controller", None)
         return self.event_controller
 
-    def _on_mode_changed(self, index: int):
+    def _on_mode_changed(self):
         mode = self.mode_combo.currentText()
+        print("Mode selected:", mode)
         if mode == "Obrázek":
             self._show_image_mode()
         else:
@@ -68,6 +69,7 @@ class ImageViewer(QGraphicsView):
                 txt_file = os.path.join(data_path, base + ".txt")
             else:
                 txt_file = os.path.join(data_path + "_CZ", base + "_CZ" + ".txt")
+            print("Text file path:", txt_file)
             self._show_text_file(txt_file)
 
     def _show_image_mode(self):
@@ -121,6 +123,36 @@ class ImageViewer(QGraphicsView):
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
 
+        self.apply_font_from_config()
+
+    def apply_font_from_config(self):
+        ev = self.get_event_controller()
+        if ev is None:
+            return
+
+        config = getattr(ev, "_last_font_config", None)
+        if config is None:
+            try:
+                import json
+                with open("conf.json", "r", encoding="utf-8") as f:
+                    config = json.load(f)
+            except Exception as e:
+                return
+
+        font_name = config.get("font", "Arial")
+        size = int(config.get("size", 12))
+        bold = bool(config.get("bold", False))
+        italic = bool(config.get("italic", False))
+        underline = bool(config.get("underline", False))
+
+        font = QtGui.QFont(font_name, size)
+        font.setBold(bold)
+        font.setItalic(italic)
+        font.setUnderline(underline)
+
+        self.text_browser.setFont(font)
+        self.text_browser.setCurrentFont(font)
+
     def load_image(self, fileName: str) -> None:
         image = QImage(fileName)
         if image.isNull():
@@ -132,8 +164,8 @@ class ImageViewer(QGraphicsView):
         self.resetTransform()
         self.scale_factor = 1.0
 
-        if self.text_browser.isVisible():
-            self.text_browser.hide()
+        # if self.text_browser.isVisible():
+        #     self.text_browser.hide()
 
         self.scene().clear()
         self.pixmap_item = QGraphicsPixmapItem(pixmap)
@@ -142,7 +174,8 @@ class ImageViewer(QGraphicsView):
         img_rect = self.pixmap_item.boundingRect()
         margin_w = self.viewport().width()
         margin_h = self.viewport().height()
-        self.scene().setSceneRect(-margin_w, -margin_h, img_rect.width() + 2 * margin_w, img_rect.height() + 2 * margin_h)
+        self.scene().setSceneRect(-margin_w, -margin_h, img_rect.width() + 2 * margin_w,
+                                  img_rect.height() + 2 * margin_h)
 
         view_rect = self.viewport().rect()
         scale_x = view_rect.width() / img_rect.width()
@@ -152,10 +185,8 @@ class ImageViewer(QGraphicsView):
         total_scale = (self.base_scale or 1.0) * self.scale_factor
         self.scale(total_scale, total_scale)
         self.centerOn(img_rect.center())
-
+        self._on_mode_changed()
         self.mode_combo.setEnabled(True)
-        if self.mode_combo.currentText() != "Obrázek":
-            self.mode_combo.setCurrentIndex(0)
         self.mode_combo.raise_()
 
     def wheelEvent(self, event: QWheelEvent) -> None:

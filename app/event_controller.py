@@ -220,7 +220,7 @@ class EventController:
                 self.editor.stop_editing()
                 self.editor.set_actions_enabled(True)
             except Exception as e:
-                QtWidgets.QMessageBox.warning(self.main, "Error", f"Cannot open {fileName}:\n{e}")
+                QtWidgets.QMessageBox.warning(self.main, "EWindowStateChangerror", f"Cannot open {fileName}:\n{e}")
 
     def openContents(self) -> None:
         if self.contentsWindow is None or not self.contentsWindow.isVisible():
@@ -257,8 +257,10 @@ class EventController:
             self.settings_window.activateWindow()
 
     def on_config_saved(self, config):
+
+        self._last_font_config = config.copy()
+
         if not hasattr(self.main, "QTextEdit") or self.main.QTextEdit is None:
-            print("No QTextEdit to apply config to.")
             return
 
         try:
@@ -279,6 +281,7 @@ class EventController:
                 self.main.QTextEdit.document().setDefaultFont(qfont)
             except Exception:
                 pass
+
             cursor = QTextCursor(self.main.QTextEdit.document())
             cursor.beginEditBlock()
             cursor.select(QTextCursor.SelectionType.Document)
@@ -289,10 +292,13 @@ class EventController:
 
             self.main.QTextEdit.setCurrentCharFormat(char_fmt)
 
-            print("Applied font config to QTextEdit:", config)
 
         except Exception as e:
-            print("Error applying font config:", e)
+            print("[EventController] Error applying font to QTextEdit:", e)
+
+        if self.main.imageViewer.text_browser.isVisible():
+            self.main.imageViewer.apply_font_from_config()
+
 
     def apply_font_config_at_startup(self):
         config_path = "conf.json"

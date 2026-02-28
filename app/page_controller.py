@@ -13,16 +13,22 @@ class PageController(QtWidgets.QWidget):
 
         self.setMinimumSize(QtCore.QSize(782, 60))
         self.setMaximumSize(QtCore.QSize(16777215, 80))
-        self.setFixedHeight(80)
+        self.setFixedHeight(67)
 
         self.layout = QtWidgets.QHBoxLayout(self)
-        self.layout.setContentsMargins(300, 0, 300, -1)
+        self.layout.setContentsMargins(0, 0, 0, -1)
+
+        # Add left stretch to center the buttons
+        self.layout.addStretch(1)
 
         # Previous button
         self.pushButtonPrev = QtWidgets.QPushButton("<", self)
         self.pushButtonPrev.setMinimumSize(QtCore.QSize(50, 50))
         self.pushButtonPrev.setMaximumSize(QtCore.QSize(50, 50))
         self.layout.addWidget(self.pushButtonPrev)
+
+
+        self.layout.addSpacing(10)
 
         # Page input field
         self.lineEdit = QtWidgets.QLineEdit(self)
@@ -42,11 +48,17 @@ class PageController(QtWidgets.QWidget):
         self.lineEdit.setMaxLength(4)
         self.layout.addWidget(self.lineEdit)
 
+
+        self.layout.addSpacing(10)
+
         # Next button
         self.pushButtonNext = QtWidgets.QPushButton(">", self)
         self.pushButtonNext.setMinimumSize(QtCore.QSize(50, 50))
         self.pushButtonNext.setMaximumSize(QtCore.QSize(50, 50))
         self.layout.addWidget(self.pushButtonNext)
+
+        # Add right stretch to center the buttons
+        self.layout.addStretch(1)
 
         # Connect buttons
         self.pushButtonPrev.clicked.connect(self.decrement)
